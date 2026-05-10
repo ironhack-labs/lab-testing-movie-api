@@ -1,22 +1,31 @@
 {
-  "name": "lab-testing-movie-api",
+  "name": "lab-testing-movie-api_ithaisa",
   "version": "1.0.0",
-  "description": "TDD lab with Jest and Supertest - Movie API with favorites",
+  "description": "![logo_ironhack_blue 7](https://user-images.githubusercontent.com/23629340/40541063-a07a0a8a-601a-11e8-91b5-2f13e4e6b441.png)",
   "main": "index.js",
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
-    "start": "node index.js"
+    "test:coverage": "jest --coverage"
   },
+
   "jest": {
     "testEnvironment": "node",
     "testMatch": ["**/__tests__/**/*.test.js"],
     "setupFilesAfterEnv": ["./src/__tests__/setup.js"]
   },
-  "keywords": ["tdd", "jest", "supertest", "api", "movies"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ithaisa1/lab-testing-movie-api_Ithaisa.git"
+  },
+  "keywords": [],
   "author": "",
   "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Ithaisa1/lab-testing-movie-api_Ithaisa/issues"
+  },
+  "homepage": "https://github.com/Ithaisa1/lab-testing-movie-api_Ithaisa#readme",
   "dependencies": {
     "express": "^4.18.2",
     "pg": "^8.11.3",
@@ -25,7 +34,7 @@
     "dotenv": "^16.3.1"
   },
   "devDependencies": {
-    "jest": "^29.7.0",
-    "supertest": "^6.3.3"
+    "jest": "^30.4.2",
+    "supertest": "^7.2.2"
   }
 }
