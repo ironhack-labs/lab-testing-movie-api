@@ -18,7 +18,7 @@ const verificarToken = (req, res, next) => {
     next()
   } catch (err) {
     if (err.name === 'TokenExpiredError') {
-      return next(new AppError('Token caducado', 401))
+      return next(new AppError('Token expirado', 401))
     }
 
     return next(new AppError('Token no válido', 401))
