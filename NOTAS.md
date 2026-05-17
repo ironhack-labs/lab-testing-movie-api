@@ -1,0 +1,8 @@
+. ¿Qué ventaja tiene escribir los tests ANTES de la implementación? Describe una situación donde haberlos escrito después habría escondido un bug.
+El desarrollo guiado por pruebas (TDD) fuerza a diseñar el código en función de los requisitos y no al revés. Si implementas primero y testeas después, existe un sesgo cognitivo: tiendes a escribir pruebas que validan el código tal y como está escrito, arrastrando sus defectos. Por ejemplo, si programas una función de validación de usuarios y olvidas procesar el caso de contraseñas vacías, es altamente probable que omitas ese caso en el test posterior, generando un falso positivo.
+
+2. ¿Por qué usamos una base de datos de test separada en lugar de mockear el módulo db? ¿Cuándo sí tendría sentido mockear?
+Utilizar una base de datos de pruebas valida la integración real con el motor SQL. Garantiza que la estructura física (tipos de datos, restricciones FOREIGN KEY, borrados en cascada) funciona. Si aplicas un mock, asumes que la base de datos responderá correctamente, omitiendo fallos estructurales. El mockeo es adecuado exclusivamente para pruebas unitarias donde se busca aislar la lógica interna de un controlador o cuando se interactúa con servicios externos que son lentos, inestables o de pago.
+
+3. ¿Qué es el error de PostgreSQL con código 23505 y por qué lo capturamos específicamente?
+El código de error 23505 indica una violación de restricción de unicidad (UNIQUE). Es necesario capturarlo explícitamente para controlar el flujo de la aplicación ante datos duplicados (por ejemplo, guardar la misma película en favoritos dos veces) y traducir el fallo técnico de PostgreSQL en una respuesta HTTP estructurada, como un estado 409 (Conflict), evitando un cierre inesperado o un error 500 genérico.
